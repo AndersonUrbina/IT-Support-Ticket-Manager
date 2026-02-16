@@ -72,6 +72,15 @@ namespace IT_Support_Ticket_Manager
 
         // ------------------------ Minimal CSV Helpers -----------------------
         //String Method to Escaping
+        private static string CsvEscape(string input)
+        {
+            bool needsQuotes = input.Contains(',') || input.Contains('"') || input.Contains('\n') || input.Contains('\r');
+            if (!needsQuotes) return input;
+            return "\"" + input.Replace("\"", "\"\"") + "\"";
+            {
+                
+            }
+        }
 
         //List Methos to Parse CSV file
         private static List<String> CsvParse(string line)
@@ -80,6 +89,46 @@ namespace IT_Support_Ticket_Manager
             var sb = new StringBuilder();
             bool inQuotes = false;
 
+            for (int i = 0; i < line.Length; i++)
+            {
+                char c = line[i];
+                if (inQuotes)
+                {
+                    if (c == '"')
+                    {
+                        //Escape handling for quotes inside quoted fields
+                        if (i + 1 < line.Length && line[i + 1] == '"')
+                        {
+                            sb.Append('"'); // Escaped quote
+                            i++; // Skip next quote
+                        }
+                        else
+                        {
+                            inQuotes = false; // End of quoted field
+                        }
+                    }
+                    else
+                    {
+                        sb.Append(c); // Regular character inside quotes
+                    }
+                }
+                else
+                { 
+                    if (c == ',')
+                        {
+                        result.Add(sb.ToString());
+                        sb.Clear();
+                    }
+                    else if (c == '"')
+                    {
+                        inQuotes = true;
+                    }
+                    else
+                    {
+                        sb.Append(c);
+                    }
+                }
+            }
 
             result.Add(sb.ToString());
             return result;
