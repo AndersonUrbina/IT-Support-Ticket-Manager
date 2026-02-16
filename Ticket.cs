@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace IT_Support_Ticket_Manager
 {
-    internal class Ticket
+    public class Ticket
     {
         //Class Variables
         private string _id = "";
